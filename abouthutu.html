@@ -143,6 +143,13 @@
         .award-photos .photo-frame.padded { padding: 10px; }
         .award-photos a.photo-frame { cursor: zoom-in; transition: 0.2s; }
         .award-photos a.photo-frame:hover { opacity: 0.9; }
+
+        /* 點圖放大（燈箱） */
+        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 2000; cursor: zoom-out; }
+        .lightbox.open { display: flex; }
+        .lightbox img { max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 8px 30px rgba(0,0,0,0.5); }
+        .lightbox-close { position: absolute; top: 12px; right: 16px; color: #fff; font-size: 32px; line-height: 1; background: none; border: none; cursor: pointer; opacity: 0.8; }
+        .lightbox-close:hover { opacity: 1; }
         .award-photos .cert-img { margin-top: 0; }
         .award-photos figcaption { font-size: 12px; color: #7a6055; text-align: center; margin-top: 6px; }
 
@@ -233,6 +240,11 @@
 
     </div>
 
+    <div class="lightbox" id="lightbox" aria-hidden="true">
+        <button class="lightbox-close" aria-label="關閉">×</button>
+        <img src="" alt="">
+    </div>
+
     <div class="bottom-bar">
         <a href="index.html">🛒 前往線上訂購</a>
     </div>
@@ -304,6 +316,26 @@
         document.getElementById('cr-count').textContent = list.length;
         const scores = [...new Set(list.map(r => r.score))].sort((a, b) => a - b).join('、');
         document.querySelectorAll('.cr-score-range').forEach(el => { el.textContent = scores; });
+    })();
+
+    // 點獎項照片在原頁面放大；點任意處或按 Esc 關閉
+    (function lightbox() {
+        const box = document.getElementById('lightbox');
+        const img = box.querySelector('img');
+        const close = () => { box.classList.remove('open'); box.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; };
+        document.querySelectorAll('.award-photos a.photo-frame').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const thumb = a.querySelector('img');
+                img.src = a.href;
+                img.alt = thumb ? thumb.alt : '';
+                box.classList.add('open');
+                box.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        box.addEventListener('click', close);
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     })();
     </script>
 
