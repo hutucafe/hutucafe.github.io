@@ -137,8 +137,12 @@
         .award-list { list-style: none; margin-top: 10px; }
         .award-list li { font-size: 15px; color: #444; padding: 10px 0; border-bottom: 1px dashed #eee; display: flex; align-items: center; }
         .award-list li::before { content: '🏆'; margin-right: 10px; font-size: 18px; }
-        .award-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; margin-top: 15px; }
-        .award-photos figure { margin: 0; }
+        .award-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: stretch; margin-top: 15px; }
+        .award-photos figure { margin: 0; display: flex; flex-direction: column; }
+        .award-photos .photo-frame { flex: 1; display: flex; align-items: center; justify-content: center; background: #f3ece6; border-radius: 8px; }
+        .award-photos .photo-frame.padded { padding: 10px; }
+        .award-photos a.photo-frame { cursor: zoom-in; transition: 0.2s; }
+        .award-photos a.photo-frame:hover { opacity: 0.9; }
         .award-photos .cert-img { margin-top: 0; }
         .award-photos figcaption { font-size: 12px; color: #7a6055; text-align: center; margin-top: 6px; }
 
@@ -217,11 +221,11 @@
             </ul>
             <div class="award-photos">
                 <figure>
-                    <img src="tisca_2026.jpg" alt="2026 TISCA 台灣烘豆賽 季軍獎座與獎狀" class="cert-img" loading="lazy">
+                    <a href="tisca_2026.jpg" target="_blank" rel="noopener" class="photo-frame"><img src="tisca_2026.jpg" alt="2026 TISCA 台灣烘豆賽 季軍獎座與獎狀" class="cert-img" loading="lazy"></a>
                     <figcaption>2026 TISCA 台灣烘豆賽 季軍</figcaption>
                 </figure>
                 <figure>
-                    <img src="certificate.jpg" alt="咖啡烘烘烘 2022 年末賽 冠軍獎狀" class="cert-img" loading="lazy">
+                    <a href="certificate.jpg" target="_blank" rel="noopener" class="photo-frame padded"><img src="certificate.jpg" alt="咖啡烘烘烘 2022 年末賽 冠軍獎狀" class="cert-img" loading="lazy"></a>
                     <figcaption>咖啡烘烘烘 2022 年末賽 冠軍</figcaption>
                 </figure>
             </div>
